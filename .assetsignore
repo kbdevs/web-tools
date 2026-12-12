@@ -1,0 +1,12 @@
+.wrangler
+.wrangler/**
+.git
+.git/**
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+LICENSE
+_test
+_test/**
+.DS_Store

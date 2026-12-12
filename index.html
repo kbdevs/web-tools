@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Convert</title>
+    <meta name="description" content="Convert and compress images, video, audio, and PDFs in your browser. Nothing is uploaded." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 12h20l-6-6M26 20H6l6 6' fill='none' stroke='%23eee' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css?v=18" />
+    <script type="module" src="app.js?v=18"></script>
+  </head>
+  <body>
+    <main id="stage" data-state="empty" data-mode="convert">
+      <div id="empty-mode" class="seg" role="radiogroup" aria-label="Mode">
+        <label><input type="radio" name="empty-mode" value="convert" checked /><span>Convert</span></label>
+        <label><input type="radio" name="empty-mode" value="compress" /><span>Compress</span></label>
+      </div>
+
+      <label id="drop" class="pane">
+        <input id="file" type="file" multiple />
+        <span class="drop-title">Drop files</span>
+        <span class="drop-sub">or paste, or <span class="link">choose files</span></span>
+      </label>
+
+      <section id="work" class="pane" aria-label="Files">
+        <div id="top">
+          <div id="work-mode" class="seg" role="radiogroup" aria-label="Mode">
+            <label><input type="radio" name="work-mode" value="convert" checked /><span>Convert</span></label>
+            <label><input type="radio" name="work-mode" value="compress" /><span>Compress</span></label>
+          </div>
+          <div id="compress-opts" hidden>
+            <div id="strength" class="seg" role="radiogroup" aria-label="Compression level">
+              <label><input type="radio" name="strength" value="light" /><span>Light</span></label>
+              <label><input type="radio" name="strength" value="balanced" checked /><span>Balanced</span></label>
+              <label><input type="radio" name="strength" value="max" /><span>Max</span></label>
+            </div>
+            <div id="limit" class="limit">
+              <label for="max-size">Under</label>
+              <input id="max-size" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="—" aria-label="Target file size" />
+              <button id="max-unit" type="button" aria-label="Toggle MB or KB">MB</button>
+            </div>
+          </div>
+        </div>
+
+        <ul id="list" aria-label="Queued files"></ul>
+
+        <footer id="bar">
+          <div class="bar-left">
+            <button id="add" type="button" class="button">Add files</button>
+            <p id="stats" aria-live="polite"></p>
+          </div>
+          <div class="actions">
+            <button id="clear" type="button" class="button ghost" hidden>Clear</button>
+            <button id="all" type="button" class="button format" aria-haspopup="dialog" aria-expanded="false" hidden>
+              <span class="all-label">All to</span>
+              <b></b>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+            </button>
+            <button id="go" type="button" class="button primary">Convert</button>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <div id="menu" role="dialog" aria-label="Choose format" tabindex="-1" hidden></div>
+
+    <template id="row">
+      <li class="row">
+        <div class="thumb"></div>
+        <div class="info">
+          <div class="name"></div>
+          <div class="meta"></div>
+        </div>
+        <div class="controls">
+          <div class="pair">
+            <span class="from"></span>
+            <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+            <button type="button" class="button format" aria-haspopup="dialog" aria-expanded="false">
+              <b></b>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+            </button>
+          </div>
+          <span class="ctag"></span>
+          <div class="slot"></div>
+        </div>
+        <button type="button" class="remove" aria-label="Remove">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
+        </button>
+        <i class="progress"></i>
+      </li>
+    </template>
+  </body>
+</html>
